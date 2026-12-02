@@ -429,7 +429,13 @@ footer {
   .polaroid {padding:8px 8px 13px}
   .brand {font-size:17px}
 }
-
+.polaroid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 3px;
+}
 @media(prefers-reduced-motion:reduce) {
   *,*:before,*:after {
     scroll-behavior:auto!important;
