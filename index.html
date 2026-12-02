@@ -4,156 +4,730 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff5f7">
 <title>Para Paula ♥</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#fff8fa;color:#67364b;font-family:'Trebuchet MS',Arial,sans-serif}
-header{background:#fff;position:sticky;top:0;padding:15px;text-align:center;z-index:5;box-shadow:0 2px 10px #e9cbd5}
-header b{color:#d65380;font-size:19px}
-nav{display:flex;gap:7px;overflow-x:auto;margin-top:12px;padding-bottom:5px}
-nav button{border:0;border-radius:20px;padding:9px 13px;background:#fbe2eb;color:#a33e65;white-space:nowrap;cursor:pointer}
-main{max-width:850px;margin:auto;padding:20px}
-section{display:none;animation:appear .4s}
-section.active{display:block}
-@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.hero{background:linear-gradient(145deg,#ffe0eb,#fff0f5,#fbd0df);border-radius:30px;text-align:center;padding:65px 20px;margin-top:15px}
-h1{font-size:clamp(42px,9vw,70px);color:#c34472;margin:20px 0}
-h2{color:#c34472;text-align:center}
-p{line-height:1.7}
-.subtitle{font-family:Georgia,serif;font-style:italic;font-size:20px}
-.btn{background:#d65380;color:white;border:0;border-radius:25px;padding:14px 24px;font-size:16px;cursor:pointer;margin:10px}
-.card{background:white;border:1px solid #f3d4df;border-radius:22px;padding:22px;margin:17px 0}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.placeholder{background:#fff0f5;border:2px dashed #e6a3bc;border-radius:18px;min-height:145px;display:grid;place-items:center;text-align:center;padding:15px;color:#b24c72}
-input,textarea{width:100%;padding:12px;border:1px solid #e8b8ca;border-radius:12px;margin:8px 0;font:inherit}
-.timeline{border-left:3px solid #e6a3bc;padding-left:20px;margin:25px}
-.event{margin:25px 0}
-footer{text-align:center;padding:30px;color:#b77b91}
-.quiz button{display:block;width:100%;padding:13px;margin:8px 0;border:1px solid #e8b8ca;border-radius:12px;background:#fff0f5;color:#67364b;text-align:left;cursor:pointer}
-@media(max-width:500px){main{padding:12px}.grid{grid-template-columns:1fr}}
+:root {
+  --pink:#f5c2d1;
+  --rose:#d95f86;
+  --dark:#9f4164;
+  --cream:#fff8f8;
+  --paper:#fffdfb;
+  --ink:#573744;
+  --line:#f1d5df;
+  --shadow:0 15px 40px rgba(151,75,103,.12);
+}
+
+* {box-sizing:border-box}
+
+html {scroll-behavior:smooth}
+
+body {
+  margin:0;
+  color:var(--ink);
+  font-family:'DM Sans',sans-serif;
+  background:
+    radial-gradient(circle at 10% 10%,#ffe8ef,transparent 28%),
+    radial-gradient(circle at 90% 40%,#fff0f3,transparent 25%),
+    var(--cream);
+  overflow-x:hidden;
+}
+
+button {font:inherit}
+
+header {
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(255,253,251,.9);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+
+.brand {
+  text-align:center;
+  padding:13px 10px 4px;
+  color:var(--rose);
+  font-family:'Playfair Display',serif;
+  font-size:20px;
+  font-weight:bold;
+}
+
+nav {
+  display:flex;
+  gap:7px;
+  overflow-x:auto;
+  padding:10px 14px 13px;
+  max-width:1000px;
+  margin:auto;
+  scrollbar-width:none;
+}
+
+nav::-webkit-scrollbar {display:none}
+
+nav button {
+  flex:0 0 auto;
+  border:1px solid transparent;
+  border-radius:99px;
+  padding:9px 14px;
+  background:#fff0f4;
+  color:#98506a;
+  font-size:13px;
+  cursor:pointer;
+  transition:.25s;
+}
+
+nav button:hover,
+nav button.active {
+  background:var(--rose);
+  color:white;
+  box-shadow:0 5px 15px #d95f8640;
+}
+
+main {
+  max-width:960px;
+  margin:auto;
+  padding:25px 20px 70px;
+}
+
+section {
+  display:none;
+  animation:appear .5s ease both;
+}
+
+section.active {display:block}
+
+@keyframes appear {
+  from {opacity:0;transform:translateY(15px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+.hero {
+  position:relative;
+  overflow:hidden;
+  text-align:center;
+  padding:clamp(55px,10vw,100px) 24px;
+  margin:12px 0 25px;
+  border:1px solid #f5d6e0;
+  border-radius:34px;
+  background:linear-gradient(145deg,#ffe4ec,#fff7f8,#fbd4e1);
+  box-shadow:var(--shadow);
+}
+
+.hero:before {
+  content:"♡";
+  position:absolute;
+  top:10px;
+  left:20px;
+  color:#e88eaa;
+  opacity:.4;
+  font-size:100px;
+}
+
+.hero:after {
+  content:"♡";
+  position:absolute;
+  right:18px;
+  bottom:0;
+  color:#e88eaa;
+  opacity:.4;
+  font-size:100px;
+}
+
+.eyebrow {
+  display:inline-block;
+  padding:8px 14px;
+  border:1px solid #edb8ca;
+  border-radius:99px;
+  background:#ffffffa8;
+  color:#a34c6b;
+  font-size:11px;
+  letter-spacing:.13em;
+  font-weight:bold;
+}
+
+h1,h2,h3 {
+  font-family:'Playfair Display',Georgia,serif;
+}
+
+h1 {
+  font-size:clamp(45px,9vw,82px);
+  line-height:1.04;
+  color:#bd5278;
+  margin:24px 0 16px;
+}
+
+h2 {
+  font-size:clamp(30px,5vw,43px);
+  text-align:center;
+  color:#bd5278;
+  margin:10px 0 12px;
+}
+
+h3 {color:#a64d6e}
+
+p {line-height:1.8}
+
+.subtitle {
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  font-size:clamp(18px,3vw,23px);
+  color:#8f5268;
+}
+
+.btn {
+  display:inline-block;
+  border:0;
+  border-radius:99px;
+  padding:14px 23px;
+  margin:12px 5px;
+  background:linear-gradient(135deg,#dc6b91,#c94f7b);
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  box-shadow:0 9px 22px #c94f7b40;
+  transition:.25s;
+}
+
+.btn:hover {
+  transform:translateY(-3px);
+  box-shadow:0 13px 25px #c94f7b55;
+}
+
+.soft-btn {
+  background:white;
+  color:#a34c6b;
+  border:1px solid #efc5d3;
+  box-shadow:none;
+}
+
+.card {
+  background:rgba(255,255,255,.85);
+  border:1px solid var(--line);
+  border-radius:25px;
+  padding:clamp(20px,4vw,32px);
+  margin:18px 0;
+  box-shadow:var(--shadow);
+}
+
+.center {text-align:center}
+
+.intro {
+  text-align:center;
+  max-width:650px;
+  margin:0 auto 28px;
+  color:#865b6b;
+}
+
+.ornament {
+  color:#d97998;
+  letter-spacing:.35em;
+  text-align:center;
+  margin:15px 0;
+}
+
+/* FOTOGRAFÍAS */
+
+.photo-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:22px;
+  max-width:760px;
+  margin:25px auto;
+}
+
+.polaroid {
+  background:white;
+  padding:12px 12px 18px;
+  box-shadow:0 10px 28px #8e3f5b1c;
+  border:1px solid #f3e5e9;
+  transform:rotate(-2deg);
+  transition:.3s;
+}
+
+.polaroid:nth-child(even) {
+  transform:rotate(2.5deg);
+  margin-top:16px;
+}
+
+.polaroid:hover {
+  transform:rotate(0) translateY(-5px);
+}
+
+.photo-placeholder {
+  min-height:180px;
+  background:linear-gradient(145deg,#fff0f4,#f9dce6);
+  display:grid;
+  place-items:center;
+  text-align:center;
+  padding:15px;
+  color:#a65a75;
+  border:1px dashed #e6a7bc;
+}
+
+.polaroid figcaption {
+  text-align:center;
+  padding-top:12px;
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+}
+
+/* CARTA */
+
+.letter {
+  max-width:720px;
+  margin:25px auto;
+  background:#fffdf8;
+  border:1px solid #f0dfd1;
+  border-radius:8px;
+  padding:clamp(25px,6vw,55px);
+  box-shadow:0 15px 40px #7f4e3a12;
+  position:relative;
+}
+
+.letter:before {
+  content:"";
+  position:absolute;
+  inset:10px;
+  border:1px solid #f4e8df;
+  pointer-events:none;
+}
+
+.letter p {
+  position:relative;
+  font-family:'Playfair Display',serif;
+  font-size:18px;
+  line-height:1.95;
+}
+
+/* HISTORIA */
+
+.timeline {
+  max-width:650px;
+  margin:35px auto;
+  position:relative;
+  padding-left:28px;
+  border-left:2px solid #e8a7bc;
+}
+
+.event {
+  position:relative;
+  margin-bottom:32px;
+  padding:18px 20px;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:18px;
+  box-shadow:0 8px 22px #8e3f5b0d;
+}
+
+.event:before {
+  content:"♥";
+  position:absolute;
+  left:-39px;
+  top:18px;
+  color:#d65d86;
+  background:var(--cream);
+  font-size:20px;
+}
+
+.event b {
+  color:#b84f75;
+  font-family:'Playfair Display',serif;
+  font-size:20px;
+}
+
+/* JUEGO */
+
+.quiz button {
+  display:block;
+  width:100%;
+  text-align:left;
+  padding:14px 16px;
+  margin:9px 0;
+  border:1px solid #efc5d3;
+  border-radius:14px;
+  background:#fff5f7;
+  color:#714254;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.quiz button:hover {
+  background:#fce3eb;
+  transform:translateX(3px);
+}
+
+input {
+  width:100%;
+  padding:13px 15px;
+  border:1px solid #e9c2d0;
+  border-radius:13px;
+  background:white;
+  font:inherit;
+  color:var(--ink);
+  margin:8px 0 18px;
+}
+
+/* SORPRESA */
+
+.secret {
+  display:none;
+  margin:24px auto 0;
+  padding:24px;
+  border-radius:20px;
+  background:#fff8fb;
+  border:1px dashed #e3a2b8;
+  animation:appear .6s ease;
+}
+
+.secret.show {display:block}
+
+.gift {
+  font-size:75px;
+  display:block;
+  animation:bob 2s ease-in-out infinite;
+}
+
+@keyframes bob {
+  50% {transform:translateY(-9px) rotate(4deg)}
+}
+
+/* CORAZONES */
+
+.heart {
+  position:fixed;
+  bottom:-30px;
+  z-index:0;
+  color:#e78eaa;
+  opacity:0;
+  pointer-events:none;
+  animation:floatUp 9s linear infinite;
+}
+
+@keyframes floatUp {
+  0% {transform:translateY(0);opacity:0}
+  15% {opacity:.35}
+  85% {opacity:.25}
+  100% {transform:translateY(-110vh) rotate(35deg);opacity:0}
+}
+
+footer {
+  text-align:center;
+  padding:28px 15px 40px;
+  color:#b77b91;
+  font-family:'Playfair Display',serif;
+}
+
+@media(max-width:600px) {
+  main {padding:16px 13px 55px}
+  .photo-grid {gap:13px}
+  .photo-placeholder {min-height:125px}
+  .polaroid {padding:8px 8px 13px}
+  .brand {font-size:17px}
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*:before,*:after {
+    scroll-behavior:auto!important;
+    animation:none!important;
+    transition:none!important;
+  }
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<b>♥ UN REGALO PARA PAULA ♥</b>
-<nav>
-<button onclick="go('inicio')">Inicio</button>
-<button onclick="go('fotos')">Fotos</button>
-<button onclick="go('carta')">Carta</button>
-<button onclick="go('musica')">Canción</button>
-<button onclick="go('historia')">Historia</button>
-<button onclick="go('juego')">Juego</button>
-<button onclick="go('audio')">Mi voz</button>
-<button onclick="go('final')">Sorpresa</button>
-</nav>
+  <div class="brand">♥ UN REGALO PARA PAULA ♥</div>
+  <nav>
+    <button class="active" onclick="go('inicio',this)">Inicio</button>
+    <button onclick="go('fotos',this)">Fotos</button>
+    <button onclick="go('carta',this)">Carta</button>
+    <button onclick="go('musica',this)">Canción</button>
+    <button onclick="go('historia',this)">Historia</button>
+    <button onclick="go('juego',this)">Juego</button>
+    <button onclick="go('audio',this)">Mi voz</button>
+    <button onclick="go('final',this)">Sorpresa</button>
+  </nav>
 </header>
 
 <main>
+
+<!-- INICIO -->
+
 <section id="inicio" class="active">
-<div class="hero">
-<div>✨ EDICIÓN ESPECIAL DE CUMPLEAÑOS ✨</div>
-<h1>¡Feliz cumple,<br>Paula! ♥</h1>
-<p class="subtitle">Una historia, mil recuerdos y mi persona favorita.</p>
-<p>He preparado algo muy especial para ti...</p>
-<button class="btn" onclick="go('fotos')">DESCUBRIR MI REGALO 💗</button>
-<p>Hecho con muchísimo cariño ♥</p>
-</div>
-<div class="card" style="text-align:center">
-<h2>Bienvenida a nuestro pequeño mundo</h2>
-<p>Aquí están guardados algunos de los momentos más bonitos de nuestra historia.</p>
-</div>
+  <div class="hero">
+    <span class="eyebrow">EDICIÓN ESPECIAL DE CUMPLEAÑOS</span>
+    <h1>¡Feliz cumple,<br>Paula! ♥</h1>
+    <p class="subtitle">Una historia, mil recuerdos y mi persona favorita.</p>
+    <p>He preparado algo muy especial para ti...</p>
+    <button class="btn" onclick="go('fotos')">DESCUBRIR MI REGALO 💗</button>
+    <p><small>Hecho con muchísimo cariño ♥</small></p>
+  </div>
+
+  <div class="card center">
+    <div class="ornament">♡ ✦ ♡</div>
+    <h2>Bienvenida a nuestro pequeño mundo</h2>
+    <p class="intro">
+      Un rincón hecho para guardar nuestros recuerdos favoritos,
+      las pequeñas tonterías que nos hacen reír y todo lo bonito
+      que todavía nos queda por vivir.
+    </p>
+    <button class="btn soft-btn" onclick="go('carta')">
+      Tengo algo que decirte 💌
+    </button>
+  </div>
 </section>
+
+<!-- FOTOS -->
 
 <section id="fotos">
-<h2>📸 Nuestros recuerdos</h2>
-<p style="text-align:center">Cada fotografía es un momento que volvería a vivir.</p>
-<div class="grid">
-<div class="placeholder">♥<br>Aquí irá nuestra primera foto</div>
-<div class="placeholder">♥<br>Una aventura juntos</div>
-<div class="placeholder">♥<br>Una foto divertida</div>
-<div class="placeholder">♥<br>Un recuerdo inolvidable</div>
-</div>
+  <h2>📸 Nuestros recuerdos</h2>
+  <p class="intro">
+    Cada fotografía guarda un momento que volvería a vivir
+    una y mil veces.
+  </p>
+
+  <div class="photo-grid">
+    <figure class="polaroid">
+      <div class="photo-placeholder">♥<br>Aquí añadiremos vuestra primera foto</div>
+      <figcaption>Un recuerdo bonito</figcaption>
+    </figure>
+
+    <figure class="polaroid">
+      <div class="photo-placeholder">♥<br>Una aventura juntos</div>
+      <figcaption>De esos días inolvidables</figcaption>
+    </figure>
+
+    <figure class="polaroid">
+      <div class="photo-placeholder">♥<br>Una foto divertida</div>
+      <figcaption>Nuestras tonterías</figcaption>
+    </figure>
+
+    <figure class="polaroid">
+      <div class="photo-placeholder">♥<br>Un recuerdo especial</div>
+      <figcaption>Mi lugar favorito: contigo</figcaption>
+    </figure>
+  </div>
 </section>
+
+<!-- CARTA -->
 
 <section id="carta">
-<h2>💌 Una carta para ti</h2>
-<div class="card">
-<p class="subtitle">Mi querida Paula:</p>
-<p>Hoy es tu día y quería prepararte algo diferente. Un pequeño rincón donde guardar recuerdos, momentos y palabras que quiero dedicarte.</p>
-<p>Gracias por formar parte de mi vida y por todos los momentos que compartimos.</p>
-<p class="subtitle">Con todo mi cariño, ♥</p>
-</div>
+  <h2>💌 Una carta para ti</h2>
+  <p class="intro">Unas palabras que merecen leerse despacito.</p>
+
+  <article class="letter">
+    <p class="subtitle">Mi querida Paula:</p>
+
+    <p>
+      Hoy es tu día y quería prepararte algo diferente.
+      Un pequeño rincón donde guardar recuerdos, momentos
+      y palabras que quiero dedicarte.
+    </p>
+
+    <p>
+      Gracias por formar parte de mi vida y por todos
+      los momentos que compartimos.
+    </p>
+
+    <p>
+      Ojalá sigamos sumando aventuras, viajes, risas,
+      abrazos y miles de historias que algún día
+      recordaremos con una sonrisa.
+    </p>
+
+    <p class="subtitle">Con todo mi cariño, ♥</p>
+  </article>
 </section>
+
+<!-- CANCIÓN -->
 
 <section id="musica">
-<h2>🎵 Nuestra canción</h2>
-<div class="card">
-<div class="placeholder">♫<br>Aquí estará nuestra canción</div>
-<p>La banda sonora de nuestra historia.</p>
-<p>Más adelante añadiremos aquí el enlace de Spotify o YouTube.</p>
-</div>
+  <h2>🎵 Nuestra canción</h2>
+  <p class="intro">
+    Porque hay canciones que, desde el momento en que las escuchas,
+    ya siempre te recuerdan a alguien.
+  </p>
+
+  <div class="card center">
+    <div style="font-size:55px">♫</div>
+    <h3>La banda sonora de nuestra historia</h3>
+    <p>Aquí añadiremos vuestra canción especial.</p>
+    <p><small>Preparado para incorporar Spotify o YouTube.</small></p>
+  </div>
 </section>
+
+<!-- HISTORIA -->
 
 <section id="historia">
-<h2>✨ Nuestra historia</h2>
-<p style="text-align:center">Los mejores capítulos todavía están por escribir.</p>
-<div class="timeline">
-<div class="event"><b>♥ El principio</b><p>El día que empezó todo...</p></div>
-<div class="event"><b>♥ Nuestro primer gran recuerdo</b><p>Añadiremos aquí esa fecha especial.</p></div>
-<div class="event"><b>♥ Una aventura juntos</b><p>Un viaje, una escapada o un momento inolvidable.</p></div>
-<div class="event"><b>♥ Hoy: tu cumpleaños</b><p>Y todos los momentos que todavía nos esperan.</p></div>
-</div>
+  <h2>✨ Nuestra historia</h2>
+  <p class="intro">
+    Los mejores capítulos todavía están por escribir.
+  </p>
+
+  <div class="timeline">
+    <div class="event">
+      <b>El principio ♥</b>
+      <p>El día que empezó todo...</p>
+    </div>
+
+    <div class="event">
+      <b>Nuestro primer gran recuerdo ♥</b>
+      <p>Aquí añadiremos esa fecha especial.</p>
+    </div>
+
+    <div class="event">
+      <b>Una aventura juntos ♥</b>
+      <p>Un viaje, una escapada o un momento inolvidable.</p>
+    </div>
+
+    <div class="event">
+      <b>Hoy: tu cumpleaños ♥</b>
+      <p>Un año más de ti y muchísimos momentos por vivir.</p>
+    </div>
+  </div>
 </section>
+
+<!-- JUEGO -->
 
 <section id="juego">
-<h2>😜 ¿Cuánto sabes de nosotros?</h2>
-<div class="card quiz">
-<b>1. ¿Cuál sería nuestro plan perfecto?</b>
-<button onclick="feedback('¡Buena elección! ❤️')">Una aventura improvisada</button>
-<button onclick="feedback('¡Un planazo! ❤️')">Sofá, manta y película</button>
-<button onclick="feedback('¡Cualquier plan juntos! ❤️')">Cualquier plan si estamos juntos</button>
-<p id="respuesta"></p>
-<b>2. ¿Quién se ríe primero cuando intentamos estar serios?</b>
-<input placeholder="Escribe tu respuesta...">
-<b>3. ¿Cuál ha sido nuestra aventura favorita?</b>
-<input placeholder="Escribe tu respuesta...">
-</div>
+  <h2>😜 ¿Cuánto sabes de nosotros?</h2>
+  <p class="intro">
+    Un pequeño juego para comprobar cuánto nos conocemos.
+  </p>
+
+  <div class="card quiz">
+    <b>1. ¿Cuál sería nuestro plan perfecto?</b>
+
+    <button onclick="feedback('¡Buena elección! ❤️')">
+      Una aventura improvisada
+    </button>
+
+    <button onclick="feedback('¡Un planazo! ❤️')">
+      Sofá, manta y película
+    </button>
+
+    <button onclick="feedback('¡Cualquier plan juntos! ❤️')">
+      Cualquier plan si estamos juntos
+    </button>
+
+    <p id="respuesta" aria-live="polite"></p>
+
+    <b>2. ¿Quién se ríe primero cuando intentamos estar serios?</b>
+    <input placeholder="Escribe tu respuesta...">
+
+    <b>3. ¿Cuál ha sido nuestra aventura favorita?</b>
+    <input placeholder="Escribe tu respuesta...">
+  </div>
 </section>
+
+<!-- AUDIO -->
 
 <section id="audio">
-<h2>🎙️ Un mensaje para ti</h2>
-<div class="card">
-<div class="placeholder">🎧<br>Aquí irá mi nota de voz</div>
-<p>Para que puedas escucharme siempre que quieras.</p>
-</div>
+  <h2>🎙️ Un mensaje para ti</h2>
+  <p class="intro">
+    Mi voz, para que puedas escucharme siempre que quieras.
+  </p>
+
+  <div class="card center">
+    <div style="font-size:55px">🎧</div>
+    <h3>Un audio solo para ti</h3>
+    <p>Aquí añadiremos una nota de voz grabada por mí.</p>
+  </div>
 </section>
+
+<!-- SORPRESA -->
 
 <section id="final">
-<div class="hero">
-<div style="font-size:55px">🎁💗🎁</div>
-<h2>Una última sorpresa...</h2>
-<p class="subtitle">Porque te mereces algo tan especial como tú.</p>
-<button class="btn" onclick="document.getElementById('secreto').style.display='block'">ABRIR MI SORPRESA ♥</button>
-<div id="secreto" style="display:none">
-<h2>¡TE QUIERO, PAULA! ❤️</h2>
-<p>Feliz cumpleaños. Que sigamos coleccionando miles de recuerdos juntos.</p>
-<p>Lo mejor de nuestra historia todavía está por llegar. 💗</p>
-</div>
-</div>
+  <div class="hero">
+    <span class="gift">🎁</span>
+
+    <h2>Una última sorpresa...</h2>
+
+    <p class="subtitle">
+      Porque te mereces algo tan especial como tú.
+    </p>
+
+    <button class="btn" onclick="openSecret()">
+      ABRIR MI SORPRESA ♥
+    </button>
+
+    <div id="secreto" class="secret">
+      <div class="ornament">♡ ✦ ♡ ✦ ♡</div>
+      <h2>¡TE QUIERO, PAULA! ❤️</h2>
+      <p>
+        Feliz cumpleaños. Que sigamos coleccionando
+        miles de recuerdos juntos.
+      </p>
+      <p>
+        Lo mejor de nuestra historia todavía está por llegar. 💗
+      </p>
+      <div class="ornament">♡ ✦ ♡</div>
+    </div>
+  </div>
 </section>
+
 </main>
 
-<footer>Hecho con ♥ para Paula · Feliz cumpleaños</footer>
+<footer>
+  Hecho con ♥ para Paula · Feliz cumpleaños
+</footer>
 
 <script>
-function go(id){
-document.querySelectorAll('main section').forEach(s=>s.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-window.scrollTo({top:0,behavior:'smooth'});
+function go(id,button) {
+  document.querySelectorAll('main section').forEach(section => {
+    section.classList.remove('active');
+  });
+
+  document.getElementById(id).classList.add('active');
+
+  document.querySelectorAll('nav button').forEach(btn => {
+    btn.classList.remove('active');
+  });
+
+  if(button) {
+    button.classList.add('active');
+  } else {
+    const navButton = [...document.querySelectorAll('nav button')]
+      .find(btn => btn.getAttribute('onclick')?.includes("'"+id+"'"));
+
+    if(navButton) navButton.classList.add('active');
+  }
+
+  window.scrollTo({top:0,behavior:'smooth'});
 }
-function feedback(msg){
-document.getElementById('respuesta').textContent=msg;
+
+function feedback(message) {
+  document.getElementById('respuesta').textContent = message;
 }
+
+function openSecret() {
+  document.getElementById('secreto').classList.add('show');
+}
+
+(function floatingHearts() {
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  for(let i=0;i<9;i++) {
+    const heart = document.createElement('span');
+
+    heart.className = 'heart';
+    heart.textContent = Math.random() > .5 ? '♡' : '♥';
+    heart.style.left = Math.random()*100+'%';
+    heart.style.animationDelay = Math.random()*8+'s';
+    heart.style.animationDuration = 7+Math.random()*5+'s';
+    heart.style.fontSize = 14+Math.random()*17+'px';
+
+    document.body.appendChild(heart);
+  }
+})();
 </script>
+
 </body>
 </html>
