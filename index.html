@@ -50,42 +50,11 @@ header {
 
 .brand {
   text-align:center;
-  padding:13px 10px 4px;
+  padding:16px 10px;
   color:var(--rose);
   font-family:'Playfair Display',serif;
   font-size:20px;
   font-weight:bold;
-}
-
-nav {
-  display:flex;
-  gap:7px;
-  overflow-x:auto;
-  padding:10px 14px 13px;
-  max-width:1000px;
-  margin:auto;
-  scrollbar-width:none;
-}
-
-nav::-webkit-scrollbar {display:none}
-
-nav button {
-  flex:0 0 auto;
-  border:1px solid transparent;
-  border-radius:99px;
-  padding:9px 14px;
-  background:#fff0f4;
-  color:#98506a;
-  font-size:13px;
-  cursor:pointer;
-  transition:.25s;
-}
-
-nav button:hover,
-nav button.active {
-  background:var(--rose);
-  color:white;
-  box-shadow:0 5px 15px #d95f8640;
 }
 
 main {
@@ -96,14 +65,22 @@ main {
 
 section {
   display:none;
-  animation:appear .5s ease both;
 }
 
-section.active {display:block}
+section.active {
+  display:block;
+  animation:pageEnter .65s ease both;
+}
 
-@keyframes appear {
-  from {opacity:0;transform:translateY(15px)}
-  to {opacity:1;transform:translateY(0)}
+@keyframes pageEnter {
+  from {
+    opacity:0;
+    transform:translateY(22px) scale(.99);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
 }
 
 .hero {
@@ -258,15 +235,12 @@ p {line-height:1.8}
   transform:rotate(0) translateY(-5px);
 }
 
-.photo-placeholder {
-  min-height:180px;
-  background:linear-gradient(145deg,#fff0f4,#f9dce6);
-  display:grid;
-  place-items:center;
-  text-align:center;
-  padding:15px;
-  color:#a65a75;
-  border:1px dashed #e6a7bc;
+.polaroid img {
+  display:block;
+  width:100%;
+  aspect-ratio:1 / 1;
+  object-fit:cover;
+  border-radius:3px;
 }
 
 .polaroid figcaption {
@@ -381,7 +355,7 @@ input {
   border-radius:20px;
   background:#fff8fb;
   border:1px dashed #e3a2b8;
-  animation:appear .6s ease;
+  animation:pageEnter .6s ease;
 }
 
 .secret.show {display:block}
@@ -415,27 +389,53 @@ input {
   100% {transform:translateY(-110vh) rotate(35deg);opacity:0}
 }
 
+/* BOTONES PARA PASAR DE PANTALLA */
+
+.screen-controls {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  margin:35px auto 15px;
+  padding:15px 0;
+  flex-wrap:wrap;
+}
+
+.screen-controls .btn {
+  min-width:125px;
+}
+
+.prev-btn {
+  background:white;
+  color:#a34c6b;
+  border:1px solid #efc5d3;
+  box-shadow:none;
+}
+
+.next-btn {
+  background:linear-gradient(135deg,#dc6b91,#c94f7b);
+}
+
 footer {
   text-align:center;
   padding:28px 15px 40px;
   color:#b77b91;
   font-family:'Playfair Display',serif;
+  display:none;
 }
 
 @media(max-width:600px) {
   main {padding:16px 13px 55px}
   .photo-grid {gap:13px}
-  .photo-placeholder {min-height:125px}
   .polaroid {padding:8px 8px 13px}
   .brand {font-size:17px}
+  .screen-controls {gap:7px}
+  .screen-controls .btn {
+    min-width:115px;
+    padding:13px 17px;
+  }
 }
-.polaroid img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
-  border-radius: 3px;
-}
+
 @media(prefers-reduced-motion:reduce) {
   *,*:before,*:after {
     scroll-behavior:auto!important;
@@ -450,16 +450,6 @@ footer {
 
 <header>
   <div class="brand">♥ UN REGALO PARA PAULA ♥</div>
-  <nav>
-    <button class="active" onclick="go('inicio',this)">Inicio</button>
-    <button onclick="go('fotos',this)">Fotos</button>
-    <button onclick="go('carta',this)">Carta</button>
-    <button onclick="go('musica',this)">Canción</button>
-    <button onclick="go('historia',this)">Historia</button>
-    <button onclick="go('juego',this)">Juego</button>
-    <button onclick="go('audio',this)">Mi voz</button>
-    <button onclick="go('final',this)">Sorpresa</button>
-  </nav>
 </header>
 
 <main>
@@ -484,9 +474,6 @@ footer {
       las pequeñas tonterías que nos hacen reír y todo lo bonito
       que todavía nos queda por vivir.
     </p>
-    <button class="btn soft-btn" onclick="go('carta')">
-      Tengo algo que decirte 💌
-    </button>
   </div>
 </section>
 
@@ -499,40 +486,43 @@ footer {
     una y mil veces.
   </p>
 
+  <div class="photo-grid">
+    <figure class="polaroid">
+      <img src="WhatsApp%20Image%202026-12-02%20at%2012.36.07.jpeg" alt="Nuestro primer recuerdo">
+      <figcaption>Nuestras tonterias❤️</figcaption>
+    </figure>
 
-<div class="photo-grid">
-  <figure class="polaroid">
-    <img src="WhatsApp%20Image%202026-12-02%20at%2012.36.07.jpeg" alt="Nuestro primer recuerdo">
-    <figcaption>Nuestras tonterias❤️</figcaption>
-  </figure>
+    <figure class="polaroid">
+      <img src="WhatsApp%20Image%202026-12-02%20at%2012.36.32.jpeg" alt="Nuestra primera cena">
+      <figcaption>Nuestra primera cena❤️</figcaption>
+    </figure>
 
-  <figure class="polaroid">
-    <img src="WhatsApp%20Image%202026-12-02%20at%2012.36.32.jpeg" alt="Nuestra primera cena">
-    <figcaption>Nuestra primera cena❤️</figcaption>
-  </figure>
+    <figure class="polaroid">
+      <img src="WhatsApp%20Image%202026-12-02%20at%2012.37.03.jpeg" alt="Nuestras tonterías">
+      <figcaption>Momentos especiales ❤️</figcaption>
+    </figure>
 
-  <figure class="polaroid">
-    <img src="WhatsApp%20Image%202026-12-02%20at%2012.37.03.jpeg" alt="Nuestras tonterías">
-    <figcaption>Momentos especiales ❤️</figcaption>
-  </figure>
+    <figure class="polaroid">
+      <img src="WhatsApp%20Image%202026-12-02%20at%2012.37.47.jpeg" alt="Mi lugar favorito">
+      <figcaption>Mi lugar favorito: TU</figcaption>
+    </figure>
 
-  <figure class="polaroid">
-    <img src="WhatsApp%20Image%202026-12-02%20at%2012.37.47.jpeg" alt="Mi lugar favorito">
-    <figcaption>Mi lugar favorito: TU</figcaption>
-  </figure>
+    <figure class="polaroid">
+      <img src="WhatsApp%20Image%202026-12-02%20at%2012.38.10.jpeg" alt="Otro recuerdo juntos">
+      <figcaption>Primer viaje fuera de españa ❤️</figcaption>
+    </figure>
 
-  <figure class="polaroid">
-    <img src="WhatsApp%20Image%202026-12-02%20at%2012.38.10.jpeg" alt="Otro recuerdo juntos">
-    <figcaption>Primer viaje fuera de españa ❤️</figcaption>
-  </figure>
+    <figure class="polaroid">
+      <img src="WhatsApp%20Image%202026-12-02%20at%2012.38.54.jpeg" alt="Un recuerdo especial">
+      <figcaption>Tu sobrinito favorito❤️</figcaption>
+    </figure>
+  </div>
 
-  <figure class="polaroid">
-    <img src="WhatsApp%20Image%202026-12-02%20at%2012.38.54.jpeg" alt="Un recuerdo especial">
-    <figcaption>Tu sobrinito favorito❤️</figcaption>
-  </figure>
-</div>
+  <div class="screen-controls">
+    <button class="btn prev-btn" onclick="go('inicio')">← Anterior</button>
+    <button class="btn next-btn" onclick="go('carta')">Continuar ♥</button>
+  </div>
 </section>
-
 
 <!-- CARTA -->
 
@@ -564,6 +554,11 @@ footer {
 
     <p class="subtitle">T´estime moltisim carinyo, ♥</p>
   </article>
+
+  <div class="screen-controls">
+    <button class="btn prev-btn" onclick="go('fotos')">← Anterior</button>
+    <button class="btn next-btn" onclick="go('musica')">Continuar ♥</button>
+  </div>
 </section>
 
 <!-- CANCIÓN -->
@@ -580,6 +575,11 @@ footer {
     <h3>La banda sonora de nuestra historia</h3>
     <p>Aquí añadiremos vuestra canción especial.</p>
     <p><small>Preparado para incorporar Spotify o YouTube.</small></p>
+  </div>
+
+  <div class="screen-controls">
+    <button class="btn prev-btn" onclick="go('carta')">← Anterior</button>
+    <button class="btn next-btn" onclick="go('historia')">Continuar ♥</button>
   </div>
 </section>
 
@@ -611,6 +611,11 @@ footer {
       <b>Hoy: tu cumpleaños ♥</b>
       <p>Un año más de ti y muchísimos momentos por vivir.</p>
     </div>
+  </div>
+
+  <div class="screen-controls">
+    <button class="btn prev-btn" onclick="go('musica')">← Anterior</button>
+    <button class="btn next-btn" onclick="go('juego')">Continuar ♥</button>
   </div>
 </section>
 
@@ -645,6 +650,11 @@ footer {
     <b>3. ¿Cuál ha sido nuestra aventura favorita?</b>
     <input placeholder="Escribe tu respuesta...">
   </div>
+
+  <div class="screen-controls">
+    <button class="btn prev-btn" onclick="go('historia')">← Anterior</button>
+    <button class="btn next-btn" onclick="go('audio')">Continuar ♥</button>
+  </div>
 </section>
 
 <!-- AUDIO -->
@@ -659,6 +669,11 @@ footer {
     <div style="font-size:55px">🎧</div>
     <h3>Un audio solo para ti</h3>
     <p>Aquí añadiremos una nota de voz grabada por mí.</p>
+  </div>
+
+  <div class="screen-controls">
+    <button class="btn prev-btn" onclick="go('juego')">← Anterior</button>
+    <button class="btn next-btn" onclick="go('final')">La última sorpresa ♥</button>
   </div>
 </section>
 
@@ -691,6 +706,10 @@ footer {
       <div class="ornament">♡ ✦ ♡</div>
     </div>
   </div>
+
+  <div class="screen-controls">
+    <button class="btn prev-btn" onclick="go('audio')">← Anterior</button>
+  </div>
 </section>
 
 </main>
@@ -700,27 +719,23 @@ footer {
 </footer>
 
 <script>
-function go(id,button) {
-  document.querySelectorAll('main section').forEach(section => {
+function go(id) {
+  const sections = document.querySelectorAll('main section');
+
+  sections.forEach(section => {
     section.classList.remove('active');
   });
 
-  document.getElementById(id).classList.add('active');
+  const destination = document.getElementById(id);
 
-  document.querySelectorAll('nav button').forEach(btn => {
-    btn.classList.remove('active');
-  });
-
-  if(button) {
-    button.classList.add('active');
-  } else {
-    const navButton = [...document.querySelectorAll('nav button')]
-      .find(btn => btn.getAttribute('onclick')?.includes("'"+id+"'"));
-
-    if(navButton) navButton.classList.add('active');
+  if (destination) {
+    destination.classList.add('active');
   }
 
-  window.scrollTo({top:0,behavior:'smooth'});
+  window.scrollTo({
+    top:0,
+    behavior:'smooth'
+  });
 }
 
 function feedback(message) {
