@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Paula ♥</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff8fa;color:#67364b;font-family:'Trebuchet MS',Arial,sans-serif}
+header{background:#fff;position:sticky;top:0;padding:15px;text-align:center;z-index:5;box-shadow:0 2px 10px #e9cbd5}
+header b{color:#d65380;font-size:19px}
+nav{display:flex;gap:7px;overflow-x:auto;margin-top:12px;padding-bottom:5px}
+nav button{border:0;border-radius:20px;padding:9px 13px;background:#fbe2eb;color:#a33e65;white-space:nowrap;cursor:pointer}
+main{max-width:850px;margin:auto;padding:20px}
+section{display:none;animation:appear .4s}
+section.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.hero{background:linear-gradient(145deg,#ffe0eb,#fff0f5,#fbd0df);border-radius:30px;text-align:center;padding:65px 20px;margin-top:15px}
+h1{font-size:clamp(42px,9vw,70px);color:#c34472;margin:20px 0}
+h2{color:#c34472;text-align:center}
+p{line-height:1.7}
+.subtitle{font-family:Georgia,serif;font-style:italic;font-size:20px}
+.btn{background:#d65380;color:white;border:0;border-radius:25px;padding:14px 24px;font-size:16px;cursor:pointer;margin:10px}
+.card{background:white;border:1px solid #f3d4df;border-radius:22px;padding:22px;margin:17px 0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.placeholder{background:#fff0f5;border:2px dashed #e6a3bc;border-radius:18px;min-height:145px;display:grid;place-items:center;text-align:center;padding:15px;color:#b24c72}
+input,textarea{width:100%;padding:12px;border:1px solid #e8b8ca;border-radius:12px;margin:8px 0;font:inherit}
+.timeline{border-left:3px solid #e6a3bc;padding-left:20px;margin:25px}
+.event{margin:25px 0}
+footer{text-align:center;padding:30px;color:#b77b91}
+.quiz button{display:block;width:100%;padding:13px;margin:8px 0;border:1px solid #e8b8ca;border-radius:12px;background:#fff0f5;color:#67364b;text-align:left;cursor:pointer}
+@media(max-width:500px){main{padding:12px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<b>♥ UN REGALO PARA PAULA ♥</b>
+<nav>
+<button onclick="go('inicio')">Inicio</button>
+<button onclick="go('fotos')">Fotos</button>
+<button onclick="go('carta')">Carta</button>
+<button onclick="go('musica')">Canción</button>
+<button onclick="go('historia')">Historia</button>
+<button onclick="go('juego')">Juego</button>
+<button onclick="go('audio')">Mi voz</button>
+<button onclick="go('final')">Sorpresa</button>
+</nav>
+</header>
+
+<main>
+<section id="inicio" class="active">
+<div class="hero">
+<div>✨ EDICIÓN ESPECIAL DE CUMPLEAÑOS ✨</div>
+<h1>¡Feliz cumple,<br>Paula! ♥</h1>
+<p class="subtitle">Una historia, mil recuerdos y mi persona favorita.</p>
+<p>He preparado algo muy especial para ti...</p>
+<button class="btn" onclick="go('fotos')">DESCUBRIR MI REGALO 💗</button>
+<p>Hecho con muchísimo cariño ♥</p>
+</div>
+<div class="card" style="text-align:center">
+<h2>Bienvenida a nuestro pequeño mundo</h2>
+<p>Aquí están guardados algunos de los momentos más bonitos de nuestra historia.</p>
+</div>
+</section>
+
+<section id="fotos">
+<h2>📸 Nuestros recuerdos</h2>
+<p style="text-align:center">Cada fotografía es un momento que volvería a vivir.</p>
+<div class="grid">
+<div class="placeholder">♥<br>Aquí irá nuestra primera foto</div>
+<div class="placeholder">♥<br>Una aventura juntos</div>
+<div class="placeholder">♥<br>Una foto divertida</div>
+<div class="placeholder">♥<br>Un recuerdo inolvidable</div>
+</div>
+</section>
+
+<section id="carta">
+<h2>💌 Una carta para ti</h2>
+<div class="card">
+<p class="subtitle">Mi querida Paula:</p>
+<p>Hoy es tu día y quería prepararte algo diferente. Un pequeño rincón donde guardar recuerdos, momentos y palabras que quiero dedicarte.</p>
+<p>Gracias por formar parte de mi vida y por todos los momentos que compartimos.</p>
+<p class="subtitle">Con todo mi cariño, ♥</p>
+</div>
+</section>
+
+<section id="musica">
+<h2>🎵 Nuestra canción</h2>
+<div class="card">
+<div class="placeholder">♫<br>Aquí estará nuestra canción</div>
+<p>La banda sonora de nuestra historia.</p>
+<p>Más adelante añadiremos aquí el enlace de Spotify o YouTube.</p>
+</div>
+</section>
+
+<section id="historia">
+<h2>✨ Nuestra historia</h2>
+<p style="text-align:center">Los mejores capítulos todavía están por escribir.</p>
+<div class="timeline">
+<div class="event"><b>♥ El principio</b><p>El día que empezó todo...</p></div>
+<div class="event"><b>♥ Nuestro primer gran recuerdo</b><p>Añadiremos aquí esa fecha especial.</p></div>
+<div class="event"><b>♥ Una aventura juntos</b><p>Un viaje, una escapada o un momento inolvidable.</p></div>
+<div class="event"><b>♥ Hoy: tu cumpleaños</b><p>Y todos los momentos que todavía nos esperan.</p></div>
+</div>
+</section>
+
+<section id="juego">
+<h2>😜 ¿Cuánto sabes de nosotros?</h2>
+<div class="card quiz">
+<b>1. ¿Cuál sería nuestro plan perfecto?</b>
+<button onclick="feedback('¡Buena elección! ❤️')">Una aventura improvisada</button>
+<button onclick="feedback('¡Un planazo! ❤️')">Sofá, manta y película</button>
+<button onclick="feedback('¡Cualquier plan juntos! ❤️')">Cualquier plan si estamos juntos</button>
+<p id="respuesta"></p>
+<b>2. ¿Quién se ríe primero cuando intentamos estar serios?</b>
+<input placeholder="Escribe tu respuesta...">
+<b>3. ¿Cuál ha sido nuestra aventura favorita?</b>
+<input placeholder="Escribe tu respuesta...">
+</div>
+</section>
+
+<section id="audio">
+<h2>🎙️ Un mensaje para ti</h2>
+<div class="card">
+<div class="placeholder">🎧<br>Aquí irá mi nota de voz</div>
+<p>Para que puedas escucharme siempre que quieras.</p>
+</div>
+</section>
+
+<section id="final">
+<div class="hero">
+<div style="font-size:55px">🎁💗🎁</div>
+<h2>Una última sorpresa...</h2>
+<p class="subtitle">Porque te mereces algo tan especial como tú.</p>
+<button class="btn" onclick="document.getElementById('secreto').style.display='block'">ABRIR MI SORPRESA ♥</button>
+<div id="secreto" style="display:none">
+<h2>¡TE QUIERO, PAULA! ❤️</h2>
+<p>Feliz cumpleaños. Que sigamos coleccionando miles de recuerdos juntos.</p>
+<p>Lo mejor de nuestra historia todavía está por llegar. 💗</p>
+</div>
+</div>
+</section>
+</main>
+
+<footer>Hecho con ♥ para Paula · Feliz cumpleaños</footer>
+
+<script>
+function go(id){
+document.querySelectorAll('main section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+window.scrollTo({top:0,behavior:'smooth'});
+}
+function feedback(msg){
+document.getElementById('respuesta').textContent=msg;
+}
+</script>
+</body>
+</html>
