@@ -612,6 +612,42 @@ footer {
 
 <!-- FOTOS -->
 
+<section id="musica">
+  <h2>🎵 Nuestra canción</h2>
+  <p class="intro">
+    Porque hay canciones que, desde el momento en que las escuchas,
+    ya siempre te recuerdan a alguien.
+  </p>
+
+  <div class="card center">
+    <div class="song-cover" aria-hidden="true">♫</div>
+    <p class="song-eyebrow">UN PEQUEÑO TROZO DE NOSOTROS</p>
+    <h3>La banda sonora de nuestra historia</h3>
+    <p class="song-note">Dale al play y déjate llevar. Esta canción ya siempre será un poquito nuestra. ❤️</p>
+
+    <div class="song-player">
+      <audio id="our-song" preload="metadata">
+        <source src="https://raw.githubusercontent.com/oscarlolu28/regalo-para-paula/main/cancion-la-fumiga-llavors.mp3" type="audio/mpeg">
+        Tu navegador no puede reproducir este audio.
+      </audio>
+      <button class="song-play" id="song-play" type="button" aria-label="Reproducir canción" onclick="toggleSong()">▶</button>
+      <div class="song-timeline">
+        <input id="song-progress" class="song-progress" type="range" min="0" max="100" value="0" step="0.1" aria-label="Progreso de la canción" oninput="seekSong(this.value)">
+        <div class="song-times">
+          <span id="song-current">0:00</span>
+          <span id="song-duration">--:--</span>
+        </div>
+      </div>
+    </div>
+    <p class="song-caption">Solo tienes que darle al play y disfrutar de nuestra historia. ❤️</p>
+  </div>
+
+  <div class="screen-controls">
+    <button class="btn prev-btn" onclick="go('inicio')">← Anterior</button>
+    <button class="btn next-btn" onclick="go('fotos')">Ver nuestras fotos ♥</button>
+  </div>
+</section>
+
 <section id="fotos">
   <h2>📸 Nuestros recuerdos</h2>
   <p class="intro">
@@ -714,87 +750,8 @@ footer {
   </div>
 
   <div class="screen-controls">
-    <button class="btn prev-btn" onclick="go('inicio')">← Anterior</button>
+    <button class="btn prev-btn" onclick="go('musica')">← Anterior</button>
     <button class="btn next-btn" onclick="go('carta')">Continuar ♥</button>
-  </div>
-</section>
-
-<!-- CARTA -->
-
-<section id="carta">
-  <h2>💌 Una carta para ti</h2>
-  <p class="intro">Unas palabras para intentar expresar todo lo que me haces sentir.</p>
-
-  <article class="letter">
-    <p class="subtitle">Amor meu:</p>
-
-    <p>
-      Avui es el teu dia, 28 anyets del meu terremoto
-      i volia prepararte algo diferent...
-      He creat aquest petit lloc on ficar records, moments
-      i alguna paraula que vuic decicar-te. 
-    </p>
-
-    <p>
-      Gracies per apareixer en la meva vida i ficar-la del reves jejej 
-      Gracies per retornar-me la il.lusio per estimar, per voler formar 
-      una familia i crear mil records al voltant de una personeta taaan especial.
-      Gracies per recolçar-me, donar-me valor i no deixar que mai baixe els braços..
-      Gracies per estimar-me tan pur, tan bonic i amb tanta il.lusio, me encanta com hem mires.
-      Gracies per ser tu! Que ets lo millor que tinc a la meva vida!❤️
-      GRACIES...PERQUE QUE SERIA JO SENSE TU...
-    </p>
-
-    <p>
-      L´unic que vuic es continuar sumant records, viatjes, rises i aventures al teu costat.
-      Que quan tingam un dia dolent acabe en abraços, caricies i petons...
-      El meu somni es crer mil histories noves que algun diarecordarem amb un sonriure enorme.
-    </p>
-
-    <p class="subtitle">T´estime moltisim carinyo, ♥</p>
-  </article>
-
-  <div class="screen-controls">
-    <button class="btn prev-btn" onclick="go('fotos')">← Anterior</button>
-    <button class="btn next-btn" onclick="go('musica')">Continuar ♥</button>
-  </div>
-</section>
-
-<!-- CANCIÓN -->
-
-<section id="musica">
-  <h2>🎵 Nuestra canción</h2>
-  <p class="intro">
-    Porque hay canciones que, desde el momento en que las escuchas,
-    ya siempre te recuerdan a alguien.
-  </p>
-
-  <div class="card center">
-    <div class="song-cover" aria-hidden="true">♫</div>
-    <p class="song-eyebrow">UN PEQUEÑO TROZO DE NOSOTROS</p>
-    <h3>La banda sonora de nuestra historia</h3>
-    <p class="song-note">Dale al play y déjate llevar. Esta canción ya siempre será un poquito nuestra. ❤️</p>
-
-    <div class="song-player">
-      <audio id="our-song" preload="metadata">
-        <source src="https://raw.githubusercontent.com/oscarlolu28/regalo-para-paula/main/cancion-la-fumiga-llavors.mp3" type="audio/mpeg">
-        Tu navegador no puede reproducir este audio.
-      </audio>
-      <button class="song-play" id="song-play" type="button" aria-label="Reproducir canción" onclick="toggleSong()">▶</button>
-      <div class="song-timeline">
-        <input id="song-progress" class="song-progress" type="range" min="0" max="100" value="0" step="0.1" aria-label="Progreso de la canción" oninput="seekSong(this.value)">
-        <div class="song-times">
-          <span id="song-current">0:00</span>
-          <span id="song-duration">--:--</span>
-        </div>
-      </div>
-    </div>
-    <p class="song-caption">Solo tienes que pulsar play. ❤️</p>
-  </div>
-
-  <div class="screen-controls">
-    <button class="btn prev-btn" onclick="go('carta')">← Anterior</button>
-    <button class="btn next-btn" onclick="go('historia')">Continuar ♥</button>
   </div>
 </section>
 
