@@ -444,9 +444,64 @@ footer {
   }
 }
 </style>
+
+<style>
+/* ACCESO SECRETO PARA PAULA */
+#password-screen {
+  position:fixed;
+  inset:0;
+  z-index:99999;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  background:radial-gradient(circle at 10% 10%,#ffe8ef,transparent 28%),#fff8f8;
+}
+.password-box {
+  width:100%;
+  max-width:440px;
+  padding:40px 28px;
+  text-align:center;
+  background:#fffdfb;
+  border:1px solid #f1d5df;
+  border-radius:28px;
+  box-shadow:0 15px 40px rgba(151,75,103,.15);
+}
+.password-box .error-code {
+  font-size:76px;
+  font-weight:700;
+  color:#d95f86;
+  margin:0;
+  line-height:1.1;
+}
+.password-box h2 {margin:15px 0;font-size:30px}
+.password-box p {color:#865b6b;line-height:1.7}
+.password-box input {text-align:center;margin:15px 0}
+.password-box .btn {width:100%}
+#password-error {display:none;color:#c0395b;font-size:14px}
+</style>
+
 </head>
 
 <body>
+
+<!-- ACCESO SECRETO PARA PAULA -->
+<div id="password-screen">
+  <div class="password-box">
+    <p class="error-code">404</p>
+    <h2>¡ALTO AHÍ! 🔒</h2>
+    <h2>Demuestra que eres Paula ❤️</h2>
+    <p>Has encontrado un rincón secreto. Solo alguien muy especial puede entrar.</p>
+    <form onsubmit="return comprobarClave(event)">
+      <input type="password" id="password-input" placeholder="Introduce la contraseña..." autocomplete="off" required>
+      <button class="btn" type="submit">DESBLOQUEAR ❤️</button>
+    </form>
+    <p id="password-error" role="alert">Uy... esa no es la fecha. ¡Piénsalo un poquito más! 😉</p>
+    <p><small>Una pista: una fecha que significa mucho para nosotros...</small></p>
+  </div>
+</div>
+<!-- FIN DEL ACCESO SECRETO -->
+
 
 <header>
   <div class="brand">♥ GRACIES PER TANT ♥</div>
@@ -834,6 +889,21 @@ function openSecret() {
     document.body.appendChild(heart);
   }
 })();
+
+function comprobarClave(event) {
+  event.preventDefault();
+  const clave = document.getElementById("password-input").value;
+  const error = document.getElementById("password-error");
+
+  if (clave === "13/1/2026") {
+    document.getElementById("password-screen").style.display = "none";
+  } else {
+    error.style.display = "block";
+    document.getElementById("password-input").value = "";
+  }
+  return false;
+}
+
 </script>
 
 </body>
