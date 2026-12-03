@@ -443,6 +443,84 @@ footer {
     transition:none!important;
   }
 }
+
+/* REPRODUCTOR PERSONALIZADO DE NUESTRA CANCIÓN */
+.song-cover {
+  width:112px;
+  height:112px;
+  margin:8px auto 18px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:24px;
+  color:#fff;
+  font-size:62px;
+  background:linear-gradient(145deg,#e9a1b8,#bd6688);
+  box-shadow:0 10px 24px rgba(189,102,136,.22);
+}
+.song-eyebrow {
+  margin:0 0 8px;
+  color:#bd6688;
+  font-size:11px;
+  letter-spacing:2px;
+  font-weight:700;
+}
+.song-note {
+  max-width:390px;
+  margin:10px auto 20px;
+  color:#865b6b;
+  line-height:1.6;
+}
+.song-player {
+  max-width:420px;
+  margin:24px auto 8px;
+  padding:17px 18px;
+  display:flex;
+  align-items:center;
+  gap:15px;
+  text-align:left;
+  background:#fff5f7;
+  border:1px solid #f1d5df;
+  border-radius:20px;
+}
+.song-play {
+  flex:0 0 52px;
+  width:52px;
+  height:52px;
+  border:0;
+  border-radius:50%;
+  color:#fff;
+  background:#c96f91;
+  font-size:20px;
+  cursor:pointer;
+  box-shadow:0 5px 13px rgba(189,102,136,.2);
+}
+.song-timeline {flex:1;min-width:0}
+.song-progress {
+  display:block;
+  width:100%;
+  margin:0;
+  accent-color:#c96f91;
+  cursor:pointer;
+}
+.song-times {
+  display:flex;
+  justify-content:space-between;
+  margin-top:5px;
+  color:#956b7a;
+  font-size:12px;
+  font-variant-numeric:tabular-nums;
+}
+.song-caption {
+  margin:12px 0 0;
+  color:#956b7a;
+  font-size:12px;
+}
+@media(max-width:480px) {
+  .song-player {padding:14px;gap:12px}
+  .song-play {flex-basis:48px;width:48px;height:48px}
+}
+
 </style>
 
 <style>
@@ -692,22 +770,26 @@ footer {
   </p>
 
   <div class="card center">
-    <div style="font-size:55px">♫</div>
+    <div class="song-cover" aria-hidden="true">♫</div>
+    <p class="song-eyebrow">UN PEQUEÑO TROZO DE NOSOTROS</p>
     <h3>La banda sonora de nuestra historia</h3>
-    <p>Hay canciones que cuentan lo que a veces no sabemos decir con palabras. ❤️</p>
-    <div style="width:100%;max-width:500px;margin:22px auto 0;">
-      <iframe
-        style="border-radius:12px"
-        src="https://open.spotify.com/embed/track/242AJ8NifoFLzK2UKRnKVj?utm_source=generator"
-        width="100%"
-        height="152"
-        frameborder="0"
-        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-        loading="lazy"
-        title="Nuestra canción en Spotify">
-      </iframe>
+    <p class="song-note">Dale al play y déjate llevar. Esta canción ya siempre será un poquito nuestra. ❤️</p>
+
+    <div class="song-player">
+      <audio id="our-song" preload="metadata">
+        <source src="https://raw.githubusercontent.com/oscarlolu28/regalo-para-paula/main/cancion-la-fumiga-llavors.mp3" type="audio/mpeg">
+        Tu navegador no puede reproducir este audio.
+      </audio>
+      <button class="song-play" id="song-play" type="button" aria-label="Reproducir canción" onclick="toggleSong()">▶</button>
+      <div class="song-timeline">
+        <input id="song-progress" class="song-progress" type="range" min="0" max="100" value="0" step="0.1" aria-label="Progreso de la canción" oninput="seekSong(this.value)">
+        <div class="song-times">
+          <span id="song-current">0:00</span>
+          <span id="song-duration">--:--</span>
+        </div>
+      </div>
     </div>
-    <p><small>Pulsa ▶️ para escucharla mientras recorres nuestro pequeño mundo.</small></p>
+    <p class="song-caption">Solo tienes que pulsar play. ❤️</p>
   </div>
 
   <div class="screen-controls">
@@ -915,6 +997,62 @@ function comprobarClave(event) {
   }
   return false;
 }
+
+
+function formatSongTime(seconds) {
+  if (!Number.isFinite(seconds)) return "0:00";
+  const mins = Math.floor(seconds / 60);
+  const secs = Math.floor(seconds % 60).toString().padStart(2, "0");
+  return mins + ":" + secs;
+}
+
+function toggleSong() {
+  const audio = document.getElementById("our-song");
+  const button = document.getElementById("song-play");
+  if (!audio || !button) return;
+
+  if (audio.paused) {
+    if (audio.ended) audio.currentTime = 0;
+    audio.play().then(() => {
+      button.textContent = "Ⅱ";
+      button.setAttribute("aria-label", "Pausar canción");
+    }).catch(() => {
+      button.textContent = "▶";
+      button.setAttribute("aria-label", "Reproducir canción");
+    });
+  } else {
+    audio.pause();
+    button.textContent = "▶";
+    button.setAttribute("aria-label", "Reproducir canción");
+  }
+}
+
+function seekSong(value) {
+  const audio = document.getElementById("our-song");
+  if (audio && Number.isFinite(audio.duration)) {
+    audio.currentTime = (Number(value) / 100) * audio.duration;
+  }
+}
+
+(function setupSongPlayer() {
+  const audio = document.getElementById("our-song");
+  if (!audio) return;
+  audio.addEventListener("loadedmetadata", () => {
+    document.getElementById("song-duration").textContent = formatSongTime(audio.duration);
+  });
+  audio.addEventListener("timeupdate", () => {
+    document.getElementById("song-current").textContent = formatSongTime(audio.currentTime);
+    if (Number.isFinite(audio.duration) && audio.duration > 0) {
+      document.getElementById("song-progress").value = (audio.currentTime / audio.duration) * 100;
+    }
+  });
+  audio.addEventListener("ended", () => {
+    document.getElementById("song-play").textContent = "▶";
+    document.getElementById("song-play").setAttribute("aria-label", "Reproducir canción");
+    document.getElementById("song-progress").value = 0;
+    document.getElementById("song-current").textContent = "0:00";
+  });
+})();
 
 </script>
 
