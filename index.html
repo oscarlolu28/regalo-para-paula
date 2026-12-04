@@ -627,7 +627,7 @@ footer {
     <p class="song-note">Dale al play y déjate llevar. Esta canción ya siempre será un poquito nuestra. ❤️</p>
 
     <div class="song-player">
-      <audio id="our-song" preload="metadata">
+      <audio id="our-song" preload="metadata" loop>
         <source src="https://raw.githubusercontent.com/oscarlolu28/regalo-para-paula/main/cancion-la-fumiga-llavors.mp3" type="audio/mpeg">
         Tu navegador no puede reproducir este audio.
       </audio>
@@ -879,7 +879,12 @@ footer {
   <div class="card center">
     <div style="font-size:55px">🎧</div>
     <h3>Un audio solo para ti</h3>
-    <p>Aquí añadiremos una nota de voz grabada por mí.</p>
+    <p class="song-note">Quería que pudieras escuchar mi voz siempre que quieras. ❤️</p>
+    <audio id="voice-message" controls preload="metadata" style="width:100%;max-width:420px">
+      <source src="mensaje-paula.m4a" type="audio/mp4">
+      Tu navegador no puede reproducir este audio.
+    </audio>
+    <p class="song-caption">Al darle al play, nuestra canción se quedará en pausa para escucharte este mensaje. ❤️</p>
   </div>
 
   <div class="screen-controls">
@@ -1004,10 +1009,12 @@ function formatSongTime(seconds) {
 
 function toggleSong() {
   const audio = document.getElementById("our-song");
+  const voice = document.getElementById("voice-message");
   const button = document.getElementById("song-play");
   if (!audio || !button) return;
 
   if (audio.paused) {
+    if (voice && !voice.paused) voice.pause();
     if (audio.ended) audio.currentTime = 0;
     audio.play().then(() => {
       button.textContent = "Ⅱ";
@@ -1047,6 +1054,21 @@ function seekSong(value) {
     document.getElementById("song-play").setAttribute("aria-label", "Reproducir canción");
     document.getElementById("song-progress").value = 0;
     document.getElementById("song-current").textContent = "0:00";
+  });
+})();
+
+(function setupVoiceMessage() {
+  const voice = document.getElementById("voice-message");
+  const song = document.getElementById("our-song");
+  const songButton = document.getElementById("song-play");
+  if (!voice || !song) return;
+
+  voice.addEventListener("play", () => {
+    song.pause();
+    if (songButton) {
+      songButton.textContent = "▶";
+      songButton.setAttribute("aria-label", "Reproducir canción");
+    }
   });
 })();
 
