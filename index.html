@@ -639,11 +639,11 @@ footer {
     <h2>Demuestra que eres Paula ❤️</h2>
     <p>Has encontrado un rincón secreto. Solo alguien muy especial puede entrar.</p>
     <form onsubmit="return comprobarClave(event)">
-      <input type="text" id="password-input" placeholder="Introduce la contraseña..." autocomplete="off" required>
+      <input type="password" id="password-input" placeholder="Introduce la contraseña..." autocomplete="off" required>
       <button class="btn" type="submit">DESBLOQUEAR ❤️</button>
     </form>
-    <p id="password-error" role="alert">Uy... esa no es la frase. ¡Piénsalo un poquito más! 😉</p>
-    <p><small>Una pista: una frase que nos invita a descubrir lo que viene...</small></p>
+    <p id="password-error" role="alert">Uy... esa no es la fecha. ¡Piénsalo un poquito más! 😉</p>
+    <p><small>Una pista: una fecha que significa mucho para nosotros...</small></p>
   </div>
 </div>
 <!-- FIN DEL ACCESO SECRETO -->
@@ -1203,7 +1203,7 @@ function comprobarClave(event) {
   const clave = document.getElementById("password-input").value;
   const error = document.getElementById("password-error");
 
-  if (clave === "Quiero viajar") {
+  if (clave === "1312026") {
     document.getElementById("password-screen").style.display = "none";
   } else {
     error.style.display = "block";
