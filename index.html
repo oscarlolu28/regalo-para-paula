@@ -278,40 +278,107 @@ p {line-height:1.8}
   line-height:1.95;
 }
 
-/* HISTORIA */
+/* HISTORIA POR CAPÍTULOS */
 
-.timeline {
-  max-width:650px;
-  margin:35px auto;
-  position:relative;
-  padding-left:28px;
-  border-left:2px solid #e8a7bc;
+.story-wrap {
+  max-width:760px;
+  margin:30px auto;
 }
-
-.event {
-  position:relative;
-  margin-bottom:32px;
-  padding:18px 20px;
-  background:white;
-  border:1px solid var(--line);
-  border-radius:18px;
-  box-shadow:0 8px 22px #8e3f5b0d;
+.story-progress {
+  display:flex;
+  justify-content:center;
+  gap:9px;
+  margin:0 auto 18px;
 }
-
-.event:before {
-  content:"♥";
-  position:absolute;
-  left:-39px;
-  top:18px;
-  color:#d65d86;
-  background:var(--cream);
-  font-size:20px;
+.story-progress span {
+  width:34px;
+  height:5px;
+  border-radius:99px;
+  background:#f0d7e0;
+  transition:background .3s,transform .3s;
 }
-
-.event b {
+.story-progress span.active {
+  background:#d95f86;
+  transform:scaleY(1.35);
+}
+.story-count {
+  text-align:center;
+  color:#a96b82;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.14em;
+  margin:0 0 15px;
+}
+.story-chapter {
+  display:none;
+  padding:clamp(23px,5vw,42px);
+  background:linear-gradient(145deg,#fff,#fff8fa);
+  border:1px solid #f1d5df;
+  border-radius:26px;
+  box-shadow:var(--shadow);
+  animation:pageEnter .45s ease both;
+}
+.story-chapter.active {display:block}
+.story-chapter .chapter-number {
+  color:#c77894;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.16em;
+  text-align:center;
+  margin:0 0 10px;
+}
+.story-chapter h3 {
+  color:#bd5278;
+  font-family:'Playfair Display',serif;
+  font-size:clamp(25px,5vw,34px);
+  text-align:center;
+  line-height:1.25;
+  margin:0 0 24px;
+}
+.story-chapter p {
+  color:#76515f;
+  font-size:16px;
+  line-height:1.9;
+  margin:0 0 16px;
+}
+.story-chapter p:last-child {margin-bottom:0}
+.story-chapter .chapter-ending {
   color:#b84f75;
   font-family:'Playfair Display',serif;
-  font-size:20px;
+  font-style:italic;
+  text-align:center;
+  margin-top:22px;
+}
+.story-controls {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:22px auto 8px;
+}
+.story-controls .btn {min-width:132px}
+.story-finish {
+  text-align:center;
+  margin:26px 0 4px;
+  padding-top:20px;
+  border-top:1px solid #f1d5df;
+}
+.story-finish h3 {
+  color:#bd5278;
+  font-size:clamp(24px,5vw,32px);
+  margin:0 0 12px;
+}
+.story-finish p {
+  color:#865b6b;
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+}
+@media(max-width:600px) {
+  .story-chapter {padding:23px 19px}
+  .story-chapter p {font-size:15px;line-height:1.85}
+  .story-controls {gap:6px}
+  .story-controls .btn {min-width:118px;padding:13px 15px}
 }
 
 /* JUEGO */
@@ -799,34 +866,68 @@ footer {
 <section id="historia">
   <h2>✨ Nuestra historia</h2>
   <p class="intro">
-    Los mejores capítulos todavía están por escribir.
+    Cuatro capítulos, miles de recuerdos y una historia que todavía estamos escribiendo. ❤️
   </p>
 
-  <div class="timeline">
-    <div class="event">
-      <b>El principio ♥</b>
-      <p>El día que empezó todo...</p>
+  <div class="story-wrap">
+    <div class="story-progress" id="story-progress" aria-label="Progreso de nuestra historia">
+      <span class="active"></span><span></span><span></span><span></span>
     </div>
+    <p class="story-count" id="story-count" aria-live="polite">CAPÍTULO 1 DE 4</p>
 
-    <div class="event">
-      <b>Nuestro primer gran recuerdo ♥</b>
-      <p>Aquí añadiremos esa fecha especial.</p>
-    </div>
+    <article class="story-chapter active" data-chapter="0">
+      <p class="chapter-number">CAPÍTULO 1</p>
+      <h3>Todo empezó con un match ❤️</h3>
+      <p>Todo empezó casi por casualidad, en una app de citas. Empezamos a hablar y encajamos bastante… y en nada, nos pasamos el Instagram para seguir conociéndonos.</p>
+      <p>Después de un mes haciendo esfuerzos para hablar todos los días mientras estaba fuera de España, llegó el momento de vernos por primera vez. Una vuelta por la Barceloneta y una cena en McDonald’s… ¡quién nos iba a decir que aquello sería el comienzo de algo tan bonito y de una intoxicación alimentaria! 😅🥰</p>
+      <p>Desde ese primer día supimos que había algo especial. Nos gustamos y empezamos a descubrir que quizá habíamos encontrado a esa persona que tanto estábamos buscando. ❤️</p>
+    </article>
 
-    <div class="event">
-      <b>Una aventura juntos ♥</b>
-      <p>Un viaje, una escapada o un momento inolvidable.</p>
-    </div>
+    <article class="story-chapter" data-chapter="1">
+      <p class="chapter-number">CAPÍTULO 2</p>
+      <h3>Cuando no había ninguna duda ❤️</h3>
+      <p>No todo fue fácil desde el principio. Los dos sabemos que al comienzo hubo momentos complicados y pensamientos divididos… pero había algo que siempre teníamos claro: cada vez que nos veíamos, todas las dudas desaparecían.</p>
+      <p>Porque, por mucho que la cabeza a veces dijera una cosa, el corazón parecía tenerlo bastante más claro. Tenía que ser ahí, tenía que ser contigo.</p>
+      <p>Y por fin llegó nuestra primera cita de verdad, nuestro primer plan de pareja, en aquel museo tan especial… entre miradas, sonrisas y alguna que otra foto escondida. Jejeje. 🥰</p>
+      <p>Sin darnos cuenta, estábamos empezando a construir algo que cada vez tenía más sentido.</p>
+    </article>
 
-    <div class="event">
-      <b>Hoy: tu cumpleaños ♥</b>
-      <p>Un año más de ti y muchísimos momentos por vivir.</p>
+    <article class="story-chapter" data-chapter="2">
+      <p class="chapter-number">CAPÍTULO 3</p>
+      <h3>Y siempre queríamos un poquito más ❤️</h3>
+      <p>Y así seguimos, quedando, luchando y descubriendo poco a poco que aquello que teníamos merecía la pena.</p>
+      <p>Porque había algo que cada vez teníamos más claro: cuando estábamos juntos, ninguno de los dos quería que llegara el momento de despedirse. Siempre encontrábamos una excusa para alargar un poquito más el tiempo, para darnos otro beso, para seguir riéndonos y disfrutar de esos momentos que se nos pasaban volando.</p>
+      <p>Solo teníamos ganas de estar juntos, de besarnos y de seguir pasándolo genial, como nos sigue pasando cada vez que quedamos.</p>
+      <p>Y sin darnos cuenta, empezamos a entender que no importaba tanto lo complicado que pudiera ser el camino, porque lo que sentíamos cuando estábamos juntos hacía que todo mereciera la pena.</p>
+      <p class="chapter-ending">Porque contigo, hasta el momento de despedirnos siempre llegaba demasiado pronto. ❤️</p>
+    </article>
+
+    <article class="story-chapter" data-chapter="3">
+      <p class="chapter-number">CAPÍTULO 4</p>
+      <h3>Y lo mejor todavía está por llegar ❤️</h3>
+      <p>Y llegaron los viajes, las aventuras y esos recuerdos que ya forman parte de nuestra historia.</p>
+      <p>Nuestro viaje al norte de España, nuestra primera escapada juntos y nuestra primera experiencia en una camper. Una aventura diferente, llena de momentos que siempre recordaremos y que nos hizo descubrir lo bonito que es compartir el mundo contigo.</p>
+      <p>Después llegó nuestro primer viaje fuera de España, rumbo a Bruselas. Otra experiencia nueva, otro destino que añadir a nuestra colección de recuerdos.</p>
+      <p>Y ahora estamos aquí, en Londres, sumando una nueva aventura a todas las que todavía nos esperan. Quien nos lo diría que estaríamos tú y yo aquí…</p>
+      <p>Si algo tengo claro es que quiero seguir descubriendo lugares contigo, vivir mil experiencias, improvisar planes, reírnos de nuestras tonterías y seguir coleccionando momentos que algún día recordaremos con una sonrisa.</p>
+      <p>Porque esto no va solamente de los lugares que hemos visitado, sino de la persona con la que quiero seguir recorriéndolos.</p>
+      <p>Y si todo lo que hemos vivido hasta ahora ha sido tan bonito, imagínate todo lo que todavía nos queda.</p>
+      <p>Feliz cumpleaños, mi vida. Espero nunca te falten las ganas de seguir viviendo aventuras juntos. Te quiero. ❤️</p>
+      <div class="story-finish">
+        <h3>Y lo mejor todavía está por llegar ❤️</h3>
+        <p>Y esta historia… todavía tiene muchísimos capítulos por delante.</p>
+        <button class="btn next-btn" onclick="go('juego')">Continuar con nuestra historia ♥</button>
+      </div>
+    </article>
+
+    <div class="story-controls">
+      <button class="btn prev-btn" id="story-prev" type="button" onclick="changeStoryChapter(-1)" disabled>← Anterior</button>
+      <button class="btn next-btn" id="story-next" type="button" onclick="changeStoryChapter(1)">Siguiente ♥</button>
     </div>
   </div>
 
   <div class="screen-controls">
-    <button class="btn prev-btn" onclick="go('carta')">← Anterior</button>
-    <button class="btn next-btn" onclick="go('juego')">Continuar ♥</button>
+    <button class="btn prev-btn" onclick="go('carta')">← Volver a la carta</button>
   </div>
 </section>
 
@@ -957,6 +1058,34 @@ function go(id) {
     top:0,
     behavior:'smooth'
   });
+}
+
+let currentStoryChapter = 0;
+
+function showStoryChapter(index) {
+  const chapters = document.querySelectorAll('.story-chapter');
+  if (!chapters.length) return;
+  currentStoryChapter = Math.max(0, Math.min(index, chapters.length - 1));
+
+  chapters.forEach((chapter, i) => {
+    chapter.classList.toggle('active', i === currentStoryChapter);
+  });
+
+  document.querySelectorAll('#story-progress span').forEach((step, i) => {
+    step.classList.toggle('active', i <= currentStoryChapter);
+  });
+
+  document.getElementById('story-count').textContent =
+    'CAPÍTULO ' + (currentStoryChapter + 1) + ' DE ' + chapters.length;
+
+  const previous = document.getElementById('story-prev');
+  const next = document.getElementById('story-next');
+  previous.disabled = currentStoryChapter === 0;
+  next.style.display = currentStoryChapter === chapters.length - 1 ? 'none' : 'inline-block';
+}
+
+function changeStoryChapter(direction) {
+  showStoryChapter(currentStoryChapter + direction);
 }
 
 function feedback(message) {
