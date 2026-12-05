@@ -1087,7 +1087,7 @@ function go(id) {
   });
 }
 
-const STORY_UNLOCK_AT = new Date(2027, 0, 13, 0, 0, 0, 0);
+const STORY_UNLOCK_AT = new Date(2027, 1, 13, 0, 0, 0, 0);
 const STORY_SECRET_PHRASE = "Quiero viajar";
 let storyUnlockedEarly = false;
 let storyCountdownTimer = null;
@@ -1203,7 +1203,7 @@ function comprobarClave(event) {
   const clave = document.getElementById("password-input").value;
   const error = document.getElementById("password-error");
 
-  if (clave === "1312026") {
+  if (clave === "1322026") {
     document.getElementById("password-screen").style.display = "none";
   } else {
     error.style.display = "block";
