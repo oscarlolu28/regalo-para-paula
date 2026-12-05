@@ -383,6 +383,27 @@ p {line-height:1.8}
 
 /* JUEGO */
 
+.quiz-step {display:none}
+.quiz-step.active {display:block;animation:pageEnter .35s ease}
+.quiz-progress {
+  color:#a34c6b;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  margin-bottom:18px;
+}
+.quiz-reaction {
+  min-height:54px;
+  padding:12px 14px;
+  margin:16px 0 8px;
+  border-radius:14px;
+  background:#fff0f5;
+  color:#9f4164;
+  font-weight:600;
+  line-height:1.5;
+}
+.quiz-next {margin-top:8px}
 .quiz button {
   display:block;
   width:100%;
@@ -892,6 +913,7 @@ footer {
       <button class="btn" type="submit">VIAJAR EN EL TIEMPO ⏳</button>
     </form>
     <p id="story-time-error" role="alert" style="display:none;color:#c0395b;font-size:13px;margin:4px 0 0">Esa no es la contraseña… ¡inténtalo de nuevo! 😉</p>
+    <button class="btn prev-btn" type="button" onclick="go('juego')" style="margin-top:18px">Continuar sin viajar en el tiempo ♥</button>
   </div>
 
   <div id="story-content" style="display:none">
@@ -967,54 +989,35 @@ footer {
   </p>
 
   <div class="card quiz">
-    <b>1. ¿Quién dirías que es el novio perfecto?</b>
+    <p class="quiz-progress" id="quiz-progress">PREGUNTA 1 DE 3</p>
 
-    <button onclick="feedback('¡Qué decepción... y yo que pensaba que me había ganado tu corazón...! 😢', 1)">
-      Mi crush
-    </button>
+    <div class="quiz-step active" data-quiz-step="1">
+      <b>1. ¿Quién dirías que es el novio perfecto?</b>
+      <button onclick="feedback('¡Qué decepción... y yo que pensaba que me había ganado tu corazón...! 😢', 1)">Mi crush</button>
+      <button onclick="feedback('¡Esta era la respuesta que quería leer! Sí, lo sé... soy el mejor, pero porque tengo a la mejor. 🥰', 1)">Obviamente tú, ets el millor</button>
+      <button onclick="feedback('Jajajaja... sabes que la respuesta correcta era la B. 😂', 1)">Aaah, no sé… tú sabrás</button>
+      <p class="quiz-reaction" id="respuesta-1" aria-live="polite" hidden></p>
+      <button class="btn quiz-next" id="quiz-next-1" style="display:none" onclick="nextQuizQuestion()">Siguiente pregunta →</button>
+    </div>
 
-    <button onclick="feedback('¡Esta era la respuesta que quería leer! Sí, lo sé... soy el mejor, pero porque tengo a la mejor. 🥰', 1)">
-      Obviamente tú, ets el millor
-    </button>
+    <div class="quiz-step" data-quiz-step="2">
+      <b>2. ¿Qué es más probable?</b>
+      <button onclick="feedback('¡Dos michis llenando la casa de pelos y amor! 😭😱', 2)">Que tengamos 2 gatos</button>
+      <button onclick="feedback('¡Un perrete que se convierta en uno más de la familia! 🐶', 2)">Que tengamos 1 perrete</button>
+      <button onclick="feedback('¡Rumbo a Australia a por Alberto! Esta aventura sería legendaria. 🇦🇺😂', 2)">Que vayamos a Australia a por Alberto</button>
+      <p class="quiz-reaction" id="respuesta-2" aria-live="polite" hidden></p>
+      <button class="btn quiz-next" id="quiz-next-2" style="display:none" onclick="nextQuizQuestion()">Siguiente pregunta →</button>
+    </div>
 
-    <button onclick="feedback('Jajajaja... sabes que la respuesta correcta era la B. 😂', 1)">
-      Aaah, no sé… tú sabrás
-    </button>
-
-    <b>2. ¿Qué es más probable?</b>
-
-    <button onclick="feedback('¡Dos michis llenando la casa de pelos y amor! 😭😱', 2)">
-      Que tengamos 2 gatos
-    </button>
-
-    <button onclick="feedback('¡Un perrete que se convierta en uno más de la familia! 🐶', 2)">
-      Que tengamos 1 perrete
-    </button>
-
-    <button onclick="feedback('¡Rumbo a Australia a por Alberto! Esta aventura sería legendaria. 🇦🇺😂', 2)">
-      Que vayamos a Australia a por Alberto
-    </button>
-
-    <b>3. ¿Cuál sería nuestra cita perfecta?</b>
-
-    <button onclick="feedback('¡Peli, palomitas y manta! Un plan perfecto para estar juntitos. 🍿❤️', 3)">
-      Peli + palomitas + manta
-    </button>
-
-    <button onclick="feedback('¡Un paseo romántico y una cenita contigo siempre es un acierto! 🥰', 3)">
-      Paseo romántico + cena
-    </button>
-
-    <button onclick="feedback('¡Kilómetros, moto y un atardecer contigo! No sabes las ganas que tengo de poder vivir estos momentos contigo. 🏍️🌅', 3)">
-      Ruta en moto + atardecer
-    </button>
-
-    <button onclick="feedback('¡Correcto! A y B son una combinación perfecta. ❤️', 3)">
-      A y B son correctas
-    </button>
-
-    <p id="respuesta" aria-live="polite"></p>
-    <p id="quiz-final" aria-live="polite" style="display:none;font-weight:700;color:#9f4164;margin-top:16px">¡Has aprobado! Aunque conmigo siempre tienes matrícula de honor. ❤️</p>
+    <div class="quiz-step" data-quiz-step="3">
+      <b>3. ¿Cuál sería nuestra cita perfecta?</b>
+      <button onclick="feedback('¡Peli, palomitas y manta! Un plan perfecto para estar juntitos. 🍿❤️', 3)">Peli + palomitas + manta</button>
+      <button onclick="feedback('¡Un paseo romántico y una cenita contigo siempre es un acierto! 🥰', 3)">Paseo romántico + cena</button>
+      <button onclick="feedback('¡Kilómetros, moto y un atardecer contigo! No sabes las ganas que tengo de poder vivir estos momentos contigo. 🏍️🌅', 3)">Ruta en moto + atardecer</button>
+      <button onclick="feedback('¡Correcto! A y B son una combinación perfecta. ❤️', 3)">A y B son correctas</button>
+      <p class="quiz-reaction" id="respuesta-3" aria-live="polite" hidden></p>
+      <p id="quiz-final" aria-live="polite" style="display:none;font-weight:700;color:#9f4164;margin-top:16px">¡Has aprobado! Aunque conmigo siempre tienes matrícula de honor. ❤️</p>
+    </div>
   </div>
 
   <div class="screen-controls">
@@ -1200,14 +1203,25 @@ function changeStoryChapter(direction) {
 
 setupStoryLock();
 
-const quizAnswered = new Set();
+let currentQuizQuestion = 1;
 
 function feedback(message, question) {
-  document.getElementById('respuesta').textContent = message;
-  if (question) quizAnswered.add(question);
-  if (quizAnswered.size === 3) {
+  if (question !== currentQuizQuestion) return;
+  const reaction = document.getElementById('respuesta-' + question);
+  reaction.textContent = message;
+  reaction.hidden = false;
+  document.getElementById('quiz-next-' + question)?.style.setProperty('display', question < 3 ? 'inline-block' : 'none');
+  if (question === 3) {
     document.getElementById('quiz-final').style.display = 'block';
   }
+}
+
+function nextQuizQuestion() {
+  if (currentQuizQuestion >= 3) return;
+  document.querySelector('[data-quiz-step="' + currentQuizQuestion + '"]').classList.remove('active');
+  currentQuizQuestion += 1;
+  document.querySelector('[data-quiz-step="' + currentQuizQuestion + '"]').classList.add('active');
+  document.getElementById('quiz-progress').textContent = 'PREGUNTA ' + currentQuizQuestion + ' DE 3';
 }
 
 function openSecret() {
