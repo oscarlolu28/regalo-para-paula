@@ -1001,6 +1001,7 @@ footer {
     </div>
 
     <div class="quiz-step" data-quiz-step="2">
+      <button class="btn prev-btn quiz-back" type="button" onclick="previousQuizQuestion()">← Pregunta anterior</button>
       <b>2. ¿Qué es más probable?</b>
       <button onclick="feedback('¡Dos michis llenando la casa de pelos y amor! 😭😱', 2)">Que tengamos 2 gatos</button>
       <button onclick="feedback('¡Un perrete que se convierta en uno más de la familia! 🐶', 2)">Que tengamos 1 perrete</button>
@@ -1010,6 +1011,7 @@ footer {
     </div>
 
     <div class="quiz-step" data-quiz-step="3">
+      <button class="btn prev-btn quiz-back" type="button" onclick="previousQuizQuestion()">← Pregunta anterior</button>
       <b>3. ¿Cuál sería nuestra cita perfecta?</b>
       <button onclick="feedback('¡Peli, palomitas y manta! Un plan perfecto para estar juntitos. 🍿❤️', 3)">Peli + palomitas + manta</button>
       <button onclick="feedback('¡Un paseo romántico y una cenita contigo siempre es un acierto! 🥰', 3)">Paseo romántico + cena</button>
@@ -1021,7 +1023,7 @@ footer {
   </div>
 
   <div class="screen-controls">
-    <button class="btn prev-btn" onclick="go('historia')">← Anterior</button>
+    <button class="btn prev-btn" onclick="backFromQuiz()">← Anterior</button>
     <button class="btn next-btn" onclick="go('audio')">Continuar ♥</button>
   </div>
 </section>
@@ -1216,12 +1218,29 @@ function feedback(message, question) {
   }
 }
 
-function nextQuizQuestion() {
-  if (currentQuizQuestion >= 3) return;
+function showQuizQuestion(question) {
   document.querySelector('[data-quiz-step="' + currentQuizQuestion + '"]').classList.remove('active');
-  currentQuizQuestion += 1;
+  currentQuizQuestion = question;
   document.querySelector('[data-quiz-step="' + currentQuizQuestion + '"]').classList.add('active');
   document.getElementById('quiz-progress').textContent = 'PREGUNTA ' + currentQuizQuestion + ' DE 3';
+}
+
+function nextQuizQuestion() {
+  if (currentQuizQuestion >= 3) return;
+  showQuizQuestion(currentQuizQuestion + 1);
+}
+
+function previousQuizQuestion() {
+  if (currentQuizQuestion <= 1) return;
+  showQuizQuestion(currentQuizQuestion - 1);
+}
+
+function backFromQuiz() {
+  if (currentQuizQuestion > 1) {
+    previousQuizQuestion();
+  } else {
+    go('historia');
+  }
 }
 
 function openSecret() {
