@@ -969,51 +969,52 @@ footer {
   <div class="card quiz">
     <b>1. ¿Quién dirías que es el novio perfecto?</b>
 
-    <button onclick="feedback('¡Vaya crush más bien elegido! 😏❤️')">
+    <button onclick="feedback('¡Qué decepción... y yo que pensaba que me había ganado tu corazón...! 😢', 1)">
       Mi crush
     </button>
 
-    <button onclick="feedback('¡Esta era la respuesta que quería leer! Ets el millor tú también. 🥰')">
+    <button onclick="feedback('¡Esta era la respuesta que quería leer! Sí, lo sé... soy el mejor, pero porque tengo a la mejor. 🥰', 1)">
       Obviamente tú, ets el millor
     </button>
 
-    <button onclick="feedback('Jajajaja, ¡no te hagas la despistada! Tú ya lo sabes. 😂')">
+    <button onclick="feedback('Jajajaja... sabes que la respuesta correcta era la B. 😂', 1)">
       Aaah, no sé… tú sabrás
     </button>
 
     <b>2. ¿Qué es más probable?</b>
 
-    <button onclick="feedback('¡Dos michis llenando la casa de pelos y amor! 🐱❤️')">
+    <button onclick="feedback('¡Dos michis llenando la casa de pelos y amor! 😭😱', 2)">
       Que tengamos 2 gatos
     </button>
 
-    <button onclick="feedback('¡Un perrete que se convierta en uno más de la familia! 🐶')">
+    <button onclick="feedback('¡Un perrete que se convierta en uno más de la familia! 🐶', 2)">
       Que tengamos 1 perrete
     </button>
 
-    <button onclick="feedback('¡Rumbo a Australia a por Alberto! Esta aventura sería legendaria. 🇦🇺😂')">
+    <button onclick="feedback('¡Rumbo a Australia a por Alberto! Esta aventura sería legendaria. 🇦🇺😂', 2)">
       Que vayamos a Australia a por Alberto
     </button>
 
     <b>3. ¿Cuál sería nuestra cita perfecta?</b>
 
-    <button onclick="feedback('¡Peli, palomitas y manta! Un plan perfecto para estar juntitos. 🍿❤️')">
+    <button onclick="feedback('¡Peli, palomitas y manta! Un plan perfecto para estar juntitos. 🍿❤️', 3)">
       Peli + palomitas + manta
     </button>
 
-    <button onclick="feedback('¡Un paseo romántico y una cenita contigo siempre son un acierto! 🥰')">
+    <button onclick="feedback('¡Un paseo romántico y una cenita contigo siempre es un acierto! 🥰', 3)">
       Paseo romántico + cena
     </button>
 
-    <button onclick="feedback('¡Kilómetros, moto y un atardecer contigo! 🏍️🌅')">
+    <button onclick="feedback('¡Kilómetros, moto y un atardecer contigo! No sabes las ganas que tengo de poder vivir estos momentos contigo. 🏍️🌅', 3)">
       Ruta en moto + atardecer
     </button>
 
-    <button onclick="feedback('¡Correcto! A y B son una combinación perfecta. ❤️')">
+    <button onclick="feedback('¡Correcto! A y B son una combinación perfecta. ❤️', 3)">
       A y B son correctas
     </button>
 
     <p id="respuesta" aria-live="polite"></p>
+    <p id="quiz-final" aria-live="polite" style="display:none;font-weight:700;color:#9f4164;margin-top:16px">¡Has aprobado! Aunque conmigo siempre tienes matrícula de honor. ❤️</p>
   </div>
 
   <div class="screen-controls">
@@ -1199,8 +1200,14 @@ function changeStoryChapter(direction) {
 
 setupStoryLock();
 
-function feedback(message) {
+const quizAnswered = new Set();
+
+function feedback(message, question) {
   document.getElementById('respuesta').textContent = message;
+  if (question) quizAnswered.add(question);
+  if (quizAnswered.size === 3) {
+    document.getElementById('quiz-final').style.display = 'block';
+  }
 }
 
 function openSecret() {
