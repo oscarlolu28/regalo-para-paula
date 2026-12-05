@@ -885,13 +885,13 @@ footer {
     </div>
     <div class="ornament">♡ ✦ ♡</div>
     <h3 style="font-size:23px;margin-bottom:8px">¿Y si viajamos en el tiempo?</h3>
-    <p class="song-note">Si sabes la fecha en la que se desbloquea, puedes adelantar el reloj y descubrir nuestros capítulos antes de tiempo.</p>
+    <p class="song-note">Si conoces la contraseña secreta, puedes viajar en el tiempo y descubrir nuestros capítulos antes de tiempo.</p>
     <form onsubmit="return travelToStory(event)" style="max-width:330px;margin:0 auto">
-      <label for="story-time-date" style="display:block;font-size:13px;font-weight:700;color:#9f4164;margin:12px 0 6px">Introduce la fecha secreta</label>
-      <input id="story-time-date" type="date" required style="text-align:center">
+      <label for="story-time-date" style="display:block;font-size:13px;font-weight:700;color:#9f4164;margin:12px 0 6px">Introduce la contraseña secreta</label>
+      <input id="story-time-date" type="text" required autocomplete="off" placeholder="Escribe la contraseña..." style="text-align:center">
       <button class="btn" type="submit">VIAJAR EN EL TIEMPO ⏳</button>
     </form>
-    <p id="story-time-error" role="alert" style="display:none;color:#c0395b;font-size:13px;margin:4px 0 0">Esa no es la fecha… ¡prueba con el día en que se desbloquea! 😉</p>
+    <p id="story-time-error" role="alert" style="display:none;color:#c0395b;font-size:13px;margin:4px 0 0">Esa no es la contraseña… ¡inténtalo de nuevo! 😉</p>
   </div>
 
   <div id="story-content" style="display:none">
@@ -1088,7 +1088,7 @@ function go(id) {
 }
 
 const STORY_UNLOCK_AT = new Date(2027, 0, 13, 0, 0, 0, 0);
-const STORY_SECRET_DATE = "2027-01-13";
+const STORY_SECRET_PHRASE = "Quiero viajar";
 let storyUnlockedEarly = false;
 let storyCountdownTimer = null;
 
@@ -1119,9 +1119,9 @@ function updateStoryCountdown() {
 
 function travelToStory(event) {
   event.preventDefault();
-  const enteredDate = document.getElementById('story-time-date').value;
+  const enteredPhrase = document.getElementById('story-time-date').value.trim();
   const error = document.getElementById('story-time-error');
-  if (enteredDate === STORY_SECRET_DATE) {
+  if (enteredPhrase === STORY_SECRET_PHRASE) {
     storyUnlockedEarly = true;
     try { localStorage.setItem('paula-story-time-travel', 'unlocked'); } catch (e) {}
     error.style.display = 'none';
