@@ -869,6 +869,32 @@ footer {
     Cuatro capítulos, miles de recuerdos y una historia que todavía estamos escribiendo. ❤️
   </p>
 
+  <div class="card center" id="story-time-gate">
+    <div class="ornament">♡ ✦ ♡</div>
+    <p class="song-eyebrow">UNA HISTORIA CON FECHA DE ESTRENO</p>
+    <h3 style="font-size:clamp(25px,5vw,34px);color:#bd5278">Nuestra historia te espera… ❤️</h3>
+    <p>Hay recuerdos que merecen su propio momento. Esta parte de nuestro regalo se abrirá el <strong>13 de enero de 2027</strong>.</p>
+    <div style="margin:25px auto">
+      <p class="song-eyebrow">FALTA PARA DESCUBRIRLA</p>
+      <div id="story-countdown" style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap">
+        <div><strong id="story-days" style="display:block;font-size:30px;color:#bd5278">--</strong><small>días</small></div>
+        <div><strong id="story-hours" style="display:block;font-size:30px;color:#bd5278">--</strong><small>horas</small></div>
+        <div><strong id="story-minutes" style="display:block;font-size:30px;color:#bd5278">--</strong><small>minutos</small></div>
+        <div><strong id="story-seconds" style="display:block;font-size:30px;color:#bd5278">--</strong><small>segundos</small></div>
+      </div>
+    </div>
+    <div class="ornament">♡ ✦ ♡</div>
+    <h3 style="font-size:23px;margin-bottom:8px">¿Y si viajamos en el tiempo?</h3>
+    <p class="song-note">Si sabes la fecha en la que se desbloquea, puedes adelantar el reloj y descubrir nuestros capítulos antes de tiempo.</p>
+    <form onsubmit="return travelToStory(event)" style="max-width:330px;margin:0 auto">
+      <label for="story-time-date" style="display:block;font-size:13px;font-weight:700;color:#9f4164;margin:12px 0 6px">Introduce la fecha secreta</label>
+      <input id="story-time-date" type="date" required style="text-align:center">
+      <button class="btn" type="submit">VIAJAR EN EL TIEMPO ⏳</button>
+    </form>
+    <p id="story-time-error" role="alert" style="display:none;color:#c0395b;font-size:13px;margin:4px 0 0">Esa no es la fecha… ¡prueba con el día en que se desbloquea! 😉</p>
+  </div>
+
+  <div id="story-content" style="display:none">
   <div class="story-wrap">
     <div class="story-progress" id="story-progress" aria-label="Progreso de nuestra historia">
       <span class="active"></span><span></span><span></span><span></span>
@@ -924,6 +950,7 @@ footer {
       <button class="btn prev-btn" id="story-prev" type="button" onclick="changeStoryChapter(-1)" disabled>← Anterior</button>
       <button class="btn next-btn" id="story-next" type="button" onclick="changeStoryChapter(1)">Siguiente ♥</button>
     </div>
+  </div>
   </div>
 
   <div class="screen-controls">
@@ -1060,6 +1087,62 @@ function go(id) {
   });
 }
 
+const STORY_UNLOCK_AT = new Date(2027, 0, 13, 0, 0, 0, 0);
+const STORY_SECRET_DATE = "2027-01-13";
+let storyUnlockedEarly = false;
+let storyCountdownTimer = null;
+
+function revealStory() {
+  const gate = document.getElementById('story-time-gate');
+  const chapters = document.getElementById('story-content');
+  if (gate) gate.style.display = 'none';
+  if (chapters) chapters.style.display = 'block';
+  if (storyCountdownTimer) clearInterval(storyCountdownTimer);
+  showStoryChapter(0);
+}
+
+function updateStoryCountdown() {
+  const remaining = STORY_UNLOCK_AT.getTime() - Date.now();
+  if (remaining <= 0) {
+    revealStory();
+    return;
+  }
+  const days = Math.floor(remaining / 86400000);
+  const hours = Math.floor((remaining % 86400000) / 3600000);
+  const minutes = Math.floor((remaining % 3600000) / 60000);
+  const seconds = Math.floor((remaining % 60000) / 1000);
+  document.getElementById('story-days').textContent = days;
+  document.getElementById('story-hours').textContent = String(hours).padStart(2, '0');
+  document.getElementById('story-minutes').textContent = String(minutes).padStart(2, '0');
+  document.getElementById('story-seconds').textContent = String(seconds).padStart(2, '0');
+}
+
+function travelToStory(event) {
+  event.preventDefault();
+  const enteredDate = document.getElementById('story-time-date').value;
+  const error = document.getElementById('story-time-error');
+  if (enteredDate === STORY_SECRET_DATE) {
+    storyUnlockedEarly = true;
+    try { localStorage.setItem('paula-story-time-travel', 'unlocked'); } catch (e) {}
+    error.style.display = 'none';
+    revealStory();
+  } else {
+    error.style.display = 'block';
+  }
+  return false;
+}
+
+function setupStoryLock() {
+  let savedUnlock = false;
+  try { savedUnlock = localStorage.getItem('paula-story-time-travel') === 'unlocked'; } catch (e) {}
+  if (savedUnlock || Date.now() >= STORY_UNLOCK_AT.getTime()) {
+    revealStory();
+    return;
+  }
+  updateStoryCountdown();
+  storyCountdownTimer = setInterval(updateStoryCountdown, 1000);
+}
+
 let currentStoryChapter = 0;
 
 function showStoryChapter(index) {
@@ -1087,6 +1170,8 @@ function showStoryChapter(index) {
 function changeStoryChapter(direction) {
   showStoryChapter(currentStoryChapter + direction);
 }
+
+setupStoryLock();
 
 function feedback(message) {
   document.getElementById('respuesta').textContent = message;
